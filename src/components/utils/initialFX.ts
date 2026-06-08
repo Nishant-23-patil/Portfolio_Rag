@@ -1,5 +1,3 @@
-/// <reference path="../../vite-env.d.ts" />
-// @ts-ignore
 import { SplitText } from "gsap-trial/SplitText";
 import gsap from "gsap";
 import { smoother } from "../Navbar";
