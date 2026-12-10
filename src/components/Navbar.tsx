@@ -1,80 +1,54 @@
-import { useEffect } from "react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import HoverLinks from "./HoverLinks";
-import { gsap } from "gsap";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
-import "./styles/Navbar.css";
+import { FiDownload } from "react-icons/fi";
+import { PROFILE } from "../data/portfolioData";
 
-gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
-export let smoother: ScrollSmoother;
+interface NavbarProps {
+  activeSection: string;
+  onNavigate: (id: string) => void;
+  onOpenResume: () => void;
+}
 
-const Navbar = () => {
-  useEffect(() => {
-    smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: 1.7,
-      speed: 1.7,
-      effects: true,
-      autoResize: true,
-      ignoreMobileResize: true,
-    });
+const NAV_ITEMS = [
+  { id: "home", label: "Home" },
+  { id: "skills", label: "Skills" },
+  { id: "work", label: "Work" },
+  { id: "contact", label: "Contact" },
+];
 
-    smoother.scrollTop(0);
-    smoother.paused(true);
-
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
-      });
-    });
-    window.addEventListener("resize", () => {
-      ScrollSmoother.refresh(true);
-    });
-  }, []);
+const Navbar = ({ activeSection, onNavigate, onOpenResume }: NavbarProps) => {
   return (
-    <>
-      <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
-        </a>
-        <a
-          href="mailto:nishantpatilchpsd@gmail.com"
-          className="navbar-connect"
-          data-cursor="disable"
-        >
-          nishantpatilchpsd@gmail.com
-        </a>
-        <ul>
-          <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="WORK" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
-        </ul>
-      </div>
+    <header className="top-nav">
+      <a
+        href="#home"
+        className="brand-wordmark"
+        onClick={(e) => {
+          e.preventDefault();
+          onNavigate("home");
+        }}
+      >
+        {PROFILE.brand}
+      </a>
 
-      <div className="landing-circle1"></div>
-      <div className="landing-circle2"></div>
-      <div className="nav-fade"></div>
-    </>
+      <nav className="pill-nav" aria-label="Primary navigation">
+        {NAV_ITEMS.map((item) => (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            className={`pill-link ${activeSection === item.id ? "is-active" : ""}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(item.id);
+            }}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <button type="button" className="resume-btn" onClick={onOpenResume}>
+        <FiDownload aria-hidden="true" />
+        <span>Resume</span>
+      </button>
+    </header>
   );
 };
 

@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: nishant-portfolio-rag-api
+    runtime: python
+    rootDir: backend
+    buildCommand: uv sync --frozen --no-install-project
+    startCommand: uv run --no-sync python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      - key: QDRANT_COLLECTION
+        value: nishant-resume-sparse-v1
+      - key: FRONTEND_ORIGINS
+        sync: false
+  - type: web
+    name: nishant-portfolio-site
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_RAG_API_URL
+        sync: false

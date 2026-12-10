@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask about Nishant Chaudhari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4F8; --panel:#FFFFFF; --ink:#0F1B2D; --muted:#5B677A; --line:#DCE1EA;
+  --accent:#2459D6; --accent-ink:#FFFFFF; --tint:#E8EEFB; --user:#0F1B2D; --user-ink:#FFFFFF;
+  --ok:#1E8E5A;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0B1220;--panel:#121B2D;--ink:#E8ECF4;--muted:#93A0B6;--line:#243049;
+  --accent:#6C93F5;--accent-ink:#0B1220;--tint:#1A2742;--user:#2459D6;--user-ink:#fff;--ok:#4CC38A}
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:16px/1.55 var(--body);background:var(--bg);color:var(--ink);display:grid;grid-template-columns:340px 1fr;
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+
+/* profile rail */
+aside{background:var(--panel);border-right:1px solid var(--line);padding:32px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:24px}
+.avatar{width:56px;height:56px;border-radius:14px;background:var(--ink);color:var(--bg);display:grid;place-items:center;
+  font:700 22px var(--display);letter-spacing:.02em}
+h1{font:700 26px/1.15 var(--display);letter-spacing:-.01em}
+.role{color:var(--muted);margin-top:4px}
+.status{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--ok);margin-top:12px}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor}
+h2{font:500 14px var(--display);color:var(--muted);margin-bottom:10px}
+.facts{display:grid;gap:10px;font-size:15px}
+.facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.facts span{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips li{list-style:none;background:var(--tint);padding:3px 10px;border-radius:99px;font-size:13.5px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.links a{color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:8px;font-size:14px;font-weight:500}
+.links a:hover{border-color:var(--accent);color:var(--accent)}
+.links a.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.links a.primary:hover{color:var(--accent-ink);filter:brightness(1.08)}
+.history-top{display:grid;gap:12px}
+.brand{font:700 19px var(--display);letter-spacing:-.02em}
+#newChat{width:100%;text-align:left;background:transparent;border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:9px;font-weight:500}
+#newChat:hover{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+.history-section{min-height:0;flex-shrink:0}
+#chatList{display:grid;gap:4px;max-height:210px;overflow-y:auto}
+.chat-entry{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;background:transparent;border:0;border-radius:8px;color:var(--muted);padding:9px 10px;font-size:14px}
+.chat-entry:hover,.chat-entry.active{background:var(--tint);color:var(--ink)}
+.chat-entry:disabled{opacity:.6;cursor:wait}
+.history-empty,.history-status{color:var(--muted);font-size:13px}
+.history-status:empty{display:none}
+.profile-details{display:grid;gap:24px}
+
+/* chat */
+main{display:flex;flex-direction:column;min-width:0;height:100vh;height:100dvh}
+header.bar{padding:18px 32px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:12px}
+header.bar b{font:700 17px var(--display)}
+header.bar small{color:var(--muted);font-size:14px}
+#clear{background:none;border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:14px}
+#clear:hover{color:var(--ink);border-color:var(--ink)}
+#log{flex:1;overflow-y:auto;padding:32px;scroll-behavior:smooth}
+.col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.welcome h3{font:700 clamp(26px,3.4vw,38px)/1.1 var(--display);letter-spacing:-.02em;max-width:18ch}
+.welcome p{color:var(--muted);margin:12px 0 22px;max-width:52ch}
+.suggest{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.suggest button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);line-height:1.4}
+.suggest button:hover{border-color:var(--accent);background:var(--tint)}
+.msg{display:flex;gap:12px;max-width:100%}
+.msg.user{justify-content:flex-end}
+.bubble{padding:12px 16px;border-radius:14px;max-width:min(640px,100%);overflow-wrap:anywhere}
+.user .bubble{background:var(--user);color:var(--user-ink);border-bottom-right-radius:4px}
+.bot .bubble{background:var(--panel);border:1px solid var(--line);border-top-left-radius:4px}
+.bot .bubble p+p,.bot .bubble ul,.bot .bubble p+ul{margin-top:8px}
+.bot .bubble ul{padding-left:20px}
+.mark{flex:none;width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 13px var(--display)}
+.err .bubble{border-color:#C0392B;color:#C0392B}
+.dots{display:inline-flex;gap:4px;padding:4px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1.1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+form{border-top:1px solid var(--line);background:var(--panel);padding:16px 32px 20px}
+.field{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:flex-end;border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 16px;background:var(--bg)}
+.field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+textarea{flex:1;border:0;background:none;color:var(--ink);font:inherit;resize:none;max-height:140px;padding:8px 0;outline:none}
+textarea::placeholder{color:var(--muted)}
+#send{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px 18px;font-weight:500}
+#send:disabled{opacity:.45;cursor:not-allowed}
+.hint{max-width:760px;margin:8px auto 0;font-size:13px;color:var(--muted)}
+
+@media (max-width:860px){
+  body{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:100dvh}
+  aside{border-right:0;border-bottom:1px solid var(--line);padding:12px 18px;flex-direction:column;align-items:stretch;gap:10px;max-height:240px}
+  .history-top{grid-template-columns:1fr auto;align-items:center}
+  .brand{font-size:17px}
+  #newChat{width:auto;padding:8px 10px}
+  .history-section{display:block}
+  #chatList{max-height:82px}
+  .profile-details,aside .links{display:none}
+  .id{display:flex;align-items:center;gap:12px}
+  .avatar{width:40px;height:40px;font-size:16px;border-radius:10px}
+  h1{font-size:18px}.role{font-size:14px;margin:0}.id .status{display:none}
+  main{height:auto;min-height:0}
+  header.bar{display:none}
+  #log{padding:20px 16px}form{padding:12px 16px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="history-top">
+    <div class="brand">HireMeAI</div>
+    <button id="newChat" type="button">＋ New chat</button>
+  </div>
+  <section class="history-section">
+    <h2>Chat history</h2>
+    <nav id="chatList" aria-label="Chat history"></nav>
+    <p class="history-status" id="historyStatus" role="status" aria-live="polite"></p>
+  </section>
+  <div class="id">
+    <div class="avatar" aria-hidden="true">NC</div>
+    <div>
+      <h1>Nishant Chaudhari</h1>
+      <p class="role">Python Developer · Data Science Intern · AI &amp; Data Science</p>
+      <p class="status"><i></i>Open to remote and hybrid</p>
+    </div>
+  </div>
+  <div class="profile-details">
+    <section>
+      <h2>At a glance</h2>
+      <div class="facts">
+        <div><span>Location</span>Pune, India</div>
+        <div><span>Degree</span>B.E. AI &amp; DS, 2026</div>
+        <div><span>Experience</span>Python Intern, Data Science Intern</div>
+      
+
+      </div>
+    </section>
+    <section>
+      <h2>Core skills</h2>
+      <ul class="chips">
+        <li>Python</li><li>FastAPI</li><li>Django</li><li>Flask</li><li>MongoDB</li><li>MySQL</li><li>AWS</li><li>Docker</li><li>TensorFlow</li><li>Gemini API</li>
+      </ul>
+    </section>
+  </div>
+  <div class="links">
+    <a class="primary" href="mailto:nishantchaudhari.work@gmail.com">✉️ Email Nishant</a>
+    <a href="https://github.com/Nishant-23-patil" target="_blank" rel="noopener">🐙 GitHub</a>
+    <a href="https://www.linkedin.com/in/nishant-chaudhari-4a8698273/" target="_blank" rel="noopener">💼 LinkedIn</a>
+    <a href="/resume.pdf" target="_blank" rel="noopener">📄 Resume PDF</a>
+  </div>
+</aside>
+
+<main>
+  <header class="bar">
+    <div><b id="chatTitle">New chat</b><br><small>Answers come only from his resume</small></div>
+    <button id="clear" type="button">New chat</button>
+  </header>
+
+  <div id="log" role="log" aria-live="polite"><div class="col" id="col">
+    <div class="welcome" id="welcome">
+      <h3>What would you like to know about Nishant?</h3>
+      <p>Ask about his projects, skills, internship or education. Every answer is based on his resume.</p>
+      <div class="suggest">
+        <button type="button">What projects has he built?</button>
+        <button type="button">What did he do during his internship?</button>
+        <button type="button">Which backend frameworks does he know?</button>
+        <button type="button">Does he have AI or LLM experience?</button>
+      </div>
+    </div>
+  </div></div>
+
+  <form id="form">
+    <div class="field">
+      <textarea id="input" rows="1" placeholder="Ask a question about Nishant…" aria-label="Your question" maxlength="600"></textarea>
+      <button id="send" type="submit" disabled>Send</button>
+    </div>
+    <p class="hint">Enter to send, Shift+Enter for a new line</p>
+  </form>
+</main>
+
+<script>
+const col=document.getElementById('col'), log=document.getElementById('log'),
+  input=document.getElementById('input'), send=document.getElementById('send'),
+  form=document.getElementById('form'), welcome=document.getElementById('welcome'),
+  chatList=document.getElementById('chatList'),
+  chatTitle=document.getElementById('chatTitle'),
+  historyStatus=document.getElementById('historyStatus'),
+  newChatButtons=[document.getElementById('newChat'),document.getElementById('clear')];
+const API='/api/chat', STORAGE_KEY='hiremeai-chat-history-v1';
+let history=[], chats=loadChats(), activeChatId=null, busy=false;
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function md(t){                  // minimal, safe markdown: bold, bullets, paragraphs
+  const out=[]; let list=false;
+  for(const raw of esc(t).split('\n')){
+    const line=raw.trim().replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+    const m=line.match(/^[-*•]\s+(.*)/);
+    if(m){ if(!list){out.push('<ul>');list=true} out.push('<li>'+m[1]+'</li>') }
+    else{ if(list){out.push('</ul>');list=false} if(line) out.push('<p>'+line+'</p>') }
+  }
+  if(list) out.push('</ul>');
+  return out.join('');
+}
+function add(role,html,cls=''){
+  welcome.hidden=true;
+  const d=document.createElement('div');
+  d.className='msg '+role+' '+cls;
+  d.innerHTML=(role==='bot'?'<div class="mark" aria-hidden="true">N</div>':'')+'<div class="bubble">'+html+'</div>';
+  col.appendChild(d); log.scrollTop=log.scrollHeight; return d;
+}
+function loadChats(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
+    if(!Array.isArray(saved)) throw new Error('Stored chat history is not a list.');
+    return saved.filter(chat=>chat&&typeof chat.id==='string'&&typeof chat.title==='string'&&Array.isArray(chat.history))
+      .map(chat=>({...chat,history:chat.history.filter(turn=>turn&&
+        (turn.role==='user'||turn.role==='assistant')&&typeof turn.content==='string')}));
+  }catch(error){
+    console.warn('Could not read saved chat history.',error);
+    historyStatus.textContent='Saved chat history could not be loaded.';
+    return [];
+  }
+}
+function saveChats(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(chats));
+    historyStatus.textContent='';
+  }catch(error){
+    console.error('Could not save chat history.',error);
+    historyStatus.textContent='Chat history could not be saved in this browser.';
+  }
+}
+function renderChats(){
+  chatList.replaceChildren();
+  const sorted=[...chats].sort((a,b)=>b.updatedAt-a.updatedAt);
+  if(!sorted.length){
+    const empty=document.createElement('p');
+    empty.className='history-empty';
+    empty.textContent='Your chats will appear here.';
+    chatList.appendChild(empty);
+    return;
+  }
+  for(const chat of sorted){
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='chat-entry'+(chat.id===activeChatId?' active':'');
+    button.textContent=chat.title;
+    button.title=chat.title;
+    button.disabled=busy;
+    button.addEventListener('click',()=>openChat(chat.id));
+    chatList.appendChild(button);
+  }
+}
+function saveCurrentChat(){
+  if(!activeChatId||!history.length) return;
+  const firstQuestion=history.find(turn=>turn.role==='user')?.content||'New chat';
+  const title=firstQuestion.replace(/\s+/g,' ').trim();
+  const chat={id:activeChatId,title:title.length>36?title.slice(0,36)+'…':title,
+    history:[...history],updatedAt:Date.now()};
+  chats=chats.filter(item=>item.id!==activeChatId);
+  chats.push(chat);
+  saveChats();
+  renderChats();
+  chatTitle.textContent=chat.title;
+}
+function openChat(id){
+  if(busy) return;
+  const chat=chats.find(item=>item.id===id);
+  if(!chat) return;
+  activeChatId=chat.id;
+  history=[...chat.history];
+  chatTitle.textContent=chat.title;
+  col.querySelectorAll('.msg').forEach(message=>message.remove());
+  welcome.hidden=history.length>0;
+  for(const turn of history){
+    if(turn.role==='user') add('user',esc(turn.content).replace(/\n/g,'<br>'));
+    else add('bot',md(turn.content));
+  }
+  renderChats();
+  log.scrollTop=log.scrollHeight;
+}
+function startNewChat(){
+  if(busy) return;
+  activeChatId=null;
+  history=[];
+  chatTitle.textContent='New chat';
+  col.querySelectorAll('.msg').forEach(message=>message.remove());
+  welcome.hidden=false;
+  input.value='';
+  resize();
+  send.disabled=true;
+  renderChats();
+  input.focus();
+}
+async function ask(q){
+  if(busy||!q.trim()) return;
+  busy=true; send.disabled=true;
+  newChatButtons.forEach(button=>button.disabled=true);
+  renderChats();
+  add('user',esc(q).replace(/\n/g,'<br>'));
+  input.value=''; resize();
+  const wait=add('bot','<span class="dots" aria-label="Thinking"><i></i><i></i><i></i></span>');
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({message:q,history:history.slice(-8)})});
+    if(!r.ok) throw new Error('Chat request failed with status '+r.status);
+    const data=await r.json(); const a=data.answer||data.response||'';
+    wait.querySelector('.bubble').innerHTML=md(a);
+    history.push({role:'user',content:q},{role:'assistant',content:a});
+    if(!activeChatId) activeChatId=crypto.randomUUID();
+    saveCurrentChat();
+  }catch(e){
+    console.error('Chat request failed.',e);
+    wait.classList.add('err');
+    wait.querySelector('.bubble').textContent='Could not reach the assistant. Check that the server is running, then try again.';
+  }
+  busy=false;
+  newChatButtons.forEach(button=>button.disabled=false);
+  renderChats();
+  send.disabled=!input.value.trim(); log.scrollTop=log.scrollHeight; input.focus();
+}
+function resize(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,140)+'px'}
+input.addEventListener('input',()=>{resize();send.disabled=busy||!input.value.trim()});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
+document.querySelectorAll('.suggest button').forEach(b=>b.onclick=()=>ask(b.textContent));
+newChatButtons.forEach(button=>button.addEventListener('click',startNewChat));
+renderChats();
+</script>
+</body>
+</html>
