@@ -24,3 +24,5 @@ When prompted, provide these values:
 Set `FRONTEND_ORIGINS` to the exact static-site origin (no trailing slash), and `VITE_RAG_API_URL` to the API service origin (no trailing slash or `/api`). If those URLs are not available during the initial Blueprint setup, deploy the services first, then add the variables in each service's **Environment** settings and redeploy.
 
 Use Qdrant Cloud for persistent vectors; Render's local filesystem is not a durable Qdrant store. Keep all API keys in Render's environment settings, never in the frontend or repository. Rotate any credentials that have been shared outside their provider's secret manager.
+
+The Blueprint uses Render's free web-service plan. Free API services spin down after 15 minutes without traffic, so the first chat request after idle may take about a minute to start.
